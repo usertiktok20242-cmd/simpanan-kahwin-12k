@@ -1,0 +1,6 @@
+{
+  "name": "Simpanan Kahwin 12K",
+  "description": "Penjejak simpanan perkahwinan RM12,000 dari Januari hingga September 2027 dengan log masuk Google dan simpanan Firestore peribadi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

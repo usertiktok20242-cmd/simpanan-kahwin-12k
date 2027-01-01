@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "SavingsSettings": {
+      "title": "SavingsSettings",
+      "description": "Tetapan peribadi pelan simpanan kahwin bagi setiap pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pengguna Firebase pemilik tetapan ini.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetAmount": {
+          "type": "number",
+          "description": "Jumlah sasaran keseluruhan dalam RM."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Tarikh mula pelan simpanan (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "Tarikh sasaran tamat pelan simpanan (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "monthlySalaryTarget": {
+          "type": "number",
+          "description": "Sasaran simpanan bulanan daripada gaji dalam RM."
+        },
+        "expectedBonus": {
+          "type": "number",
+          "description": "Jumlah bonus yang dijangka sepanjang tempoh simpanan dalam RM."
+        },
+        "monthlyAffiliateTarget": {
+          "type": "number",
+          "description": "Sasaran simpanan bulanan daripada affiliate dalam RM."
+        },
+        "weeklyAffiliateTarget": {
+          "type": "number",
+          "description": "Sasaran simpanan mingguan daripada affiliate dalam RM."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Masa ciptaan dokumen (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Masa kemas kini terakhir (server timestamp)."
+        }
+      },
+      "required": [
+        "ownerId",
+        "targetAmount",
+        "startDate",
+        "endDate",
+        "monthlySalaryTarget",
+        "expectedBonus",
+        "monthlyAffiliateTarget",
+        "weeklyAffiliateTarget",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingsEntry": {
+      "title": "SavingsEntry",
+      "description": "Rekod simpanan masuk atau pengeluaran keluar dalam tabung kahwin pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pengguna Firebase pemilik rekod ini.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Jenis transaksi sama ada simpanan masuk atau pengeluaran keluar.",
+          "enum": ["simpanan", "pengeluaran"]
+        },
+        "amount": {
+          "type": "number",
+          "description": "Jumlah transaksi positif dalam RM."
+        },
+        "date": {
+          "type": "string",
+          "description": "Tarikh transaksi (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "source": {
+          "type": "string",
+          "description": "Sumber simpanan atau kategori tabung berkaitan.",
+          "enum": ["Gaji", "Bonus", "Affiliate", "Lain-lain"]
+        },
+        "note": {
+          "type": "string",
+          "description": "Nota ringkas atau sebab pengeluaran.",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Masa ciptaan dokumen (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Masa kemas kini terakhir (server timestamp)."
+        }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "amount",
+        "date",
+        "source",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SavingsSettings" },
+      "description": "Dokumen tetapan pelan simpanan peribadi pengguna (ID dokumen utama: plan)."
+    },
+    "/users/{userId}/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/SavingsEntry" },
+      "description": "Subkoleksi rekod simpanan dan pengeluaran peribadi pengguna."
+    }
+  }
+}
